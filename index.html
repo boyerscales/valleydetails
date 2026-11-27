@@ -178,6 +178,7 @@ ul,ol{list-style:none;padding:0}
 .tile figure{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ddd}
 .tile figure img{width:100%;height:100%;object-fit:cover}
 .tile .tag{top:8px;left:8px}
+.tile .tag.deal{top:auto;bottom:8px;max-width:calc(100% - 16px);line-height:1.2;font-weight:700}
 .t-body{display:flex;flex-direction:column;flex:1;padding:12px 12px 4px}
 .t-name{font-size:25px;font-weight:800;font-stretch:112%;line-height:1}
 .t-for{margin-top:6px;font-size:14.5px;line-height:1.28;min-height:2.56em;color:#444}
@@ -598,7 +599,7 @@ footer .flogo{width:200px;height:auto}
           <button type="button" class="inc-btn" data-inc="incFull" aria-expanded="false" aria-controls="incFull">What's included<span class="pm" aria-hidden="true"></span></button>
         </article>
         <article class="tile" id="showroom">
-          <figure><img src="assets/v3/jobs/camry/01.jpg" width="864" height="1080" loading="lazy" decoding="async" alt="2013 Toyota Camry cloth seats before a detail, stains set in"><span class="tag">Before</span></figure>
+          <figure><img src="assets/v3/jobs/camry/01.jpg" width="864" height="1080" loading="lazy" decoding="async" alt="2013 Toyota Camry cloth seats before a detail, stains set in"><span class="tag">Before</span><span class="tag deal" data-sale-tag="showroom" hidden></span></figure>
           <div class="t-body">
             <h3 class="t-name">Showroom</h3>
             <p class="t-for">Stains and ground-in dirt.</p>
@@ -845,6 +846,7 @@ footer .flogo{width:200px;height:auto}
     <div class="sh-body" id="shBody">
       <!-- what a link brought with it: a thank-you gift, a friend's link, a promo. Shown on both booking steps. -->
       <div id="linkNotes">
+        <p class="note" id="saleNote" hidden></p>
         <p class="note" id="giftNote" hidden></p>
         <p class="note" id="refNote" hidden></p>
         <p class="note" id="promoNote" hidden></p>
@@ -1305,6 +1307,20 @@ const UTM = (() => {
     return s && s.pairOf === t.id && Number.isFinite(n) && n >= 0 ? n : (t.pairOff != null ? t.pairOff : CFG.secondCarOff);
   }
   function bookedServiceId() { var t = CFG.tiers[S.main]; return S.cars === 2 ? t.pairId : t.id; }
+  /* A dated deal (the dashboard's booking_config.sale), as the calendar's reply carries it while it is
+     live: { amount, serviceIds, until, untilLabel, name }. The page shows it only when the dashboard
+     sends it, so it never shows money off that the dashboard will not give, and it is gone from the
+     page the first time the calendar loads after the deal ends. */
+  function saleFrom(x) {
+    if (!x || typeof x !== 'object' || !Array.isArray(x.serviceIds)) return null;
+    var n = Number(x.amount);
+    if (!Number.isFinite(n) || n <= 0) return null;
+    return { amount: n, ids: x.serviceIds.map(String),
+             until: noDash(String(x.untilLabel || '')).slice(0, 12),
+             name: noDash(String(x.name || 'deal')).slice(0, 40) };
+  }
+  function saleOn(id) { var x = cal.cfg.sale; return x && x.ids.indexOf(id) >= 0 ? x : null; }
+  function saleWords(x) { return money(x.amount) + ' off' + (x.until ? ' through ' + x.until : ''); }
   function serviceMinutes() {
     var t = CFG.tiers[S.main], hit = srv(bookedServiceId());
     return (hit && Number(hit.minutes)) || (S.cars === 2 ? t.pairMinutes : t.minutes) || cal.cfg.slotMinutes;
@@ -1322,7 +1338,12 @@ const UTM = (() => {
   }
   /* A thank-you link's money comes off once per booking, on a Full or a Showroom. */
   function giftOff() { return CFG.tiers[S.main].gift === false ? 0 : (GIFT_OFF || 0); }
-  function baseTotal() { return Math.max(0, listed() - giftOff()); }
+  /* The sale comes off once per booking, two cars or one. The dashboard gives one discount, the
+     biggest, so a sale and a thank-you never add up. */
+  function saleOff() { var x = saleOn(bookedServiceId()); return x && x.amount < listed() ? x.amount : 0; }
+  function dealOff() { return Math.max(giftOff(), saleOff()); }
+  function saleWins() { return saleOff() > 0 && saleOff() > giftOff(); }
+  function baseTotal() { return Math.max(0, listed() - dealOff()); }
   /* Add-ons and the spigot discount are not on the dashboard's price. They go in the notes. */
   function extras() { return (S.pet ? CFG.addons.pet.price : 0) + (S.shampoo && shOk() ? CFG.addons.shampoo.price : 0) - hookup(); }
   function total() { return Math.max(0, baseTotal() + extras()); }
@@ -1420,7 +1441,8 @@ const UTM = (() => {
           stepMinutes: j.stepMinutes || CFG.STEP_MIN,
           services: Array.isArray(j.services) ? j.services : [],
           horizonDays: j.horizonDays || CFG.HORIZON,
-          leadHours: j.leadHours != null ? j.leadHours : CFG.LEAD_HOURS } };
+          leadHours: j.leadHours != null ? j.leadHours : CFG.LEAD_HOURS,
+          sale: saleFrom(j.sale) } };
       })
       .catch(function () { if (!had) cal.state = 'failed'; })          /* a failed refresh keeps the calendar we already have */
       .then(function () { clearTimeout(timer); loading = null; render(); });
@@ -1514,7 +1536,8 @@ const UTM = (() => {
       rows.push([t.name + ', ' + sizeWord(S.size2), money(p[S.size2])]);
       if (pairOff(S.main)) rows.push(['Second car', money(pairOff(S.main)) + ' off']);
     }
-    if (giftOff()) rows.push(['Thank-you gift', money(Math.min(giftOff(), listed())) + ' off']);
+    if (saleWins()) { var x = saleOn(bookedServiceId()); rows.push([x.name.charAt(0).toUpperCase() + x.name.slice(1) + (x.until ? ', through ' + x.until : ''), money(saleOff()) + ' off']); }
+    else if (giftOff()) rows.push(['Thank-you gift', money(Math.min(giftOff(), listed())) + ' off']);
     if (S.pet) rows.push([CFG.addons.pet.name, money(CFG.addons.pet.price)]);
     if (S.shampoo && shOk()) rows.push([CFG.addons.shampoo.name, money(CFG.addons.shampoo.price)]);
     if (hookup()) rows.push(['Using your spigot and outlet', money(hookup()) + ' off']);
@@ -1528,6 +1551,10 @@ const UTM = (() => {
     var k = S.main, t = CFG.tiers[k], two = S.cars === 2, name = t.name + ', ' + sizeWord(S.size);
     $$('[data-price]').forEach(function (el) { put(el, money(prices(el.getAttribute('data-price'))[S.size])); });
     $$('[data-size-name]').forEach(function (el) { el.textContent = sizeWord(S.size); });
+    $$('[data-sale-tag]').forEach(function (el) {
+      var x = saleOn(CFG.tiers[el.getAttribute('data-sale-tag')].id);
+      el.textContent = x ? saleWords(x) : ''; el.hidden = !x;
+    });
     press($$('[data-seg="size"] button'), function (b) { return b.getAttribute('data-v') === S.size; });
 
     /* bar */
@@ -1570,6 +1597,12 @@ const UTM = (() => {
     swSh.setAttribute('aria-checked', String(S.shampoo && shOk()));
     $('#rows').innerHTML = rowsNow().map(function (r) { return '<li><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></li>'; }).join('');
     if (!sending) $('#bookGo').textContent = 'Book, ' + money(total());
+    /* a live sale: said once at the top of the pop-up, as applied only on the service it is for */
+    var sn = $('#saleNote'), sk = Object.keys(CFG.tiers).filter(function (z) { return saleOn(CFG.tiers[z].id); })[0], sx = sk ? saleOn(CFG.tiers[sk].id) : null;
+    if (sx) sn.innerHTML = saleWins()
+      ? '<b>' + esc(money(saleOff())) + ' off is applied.</b> ' + esc(t.name) + ' deal' + (sx.until ? ', book by ' + esc(sx.until) : '') + '.'
+      : '<b>' + esc(saleWords(sx)) + '</b> on a ' + esc(CFG.tiers[sk].name) + '.';
+    sn.hidden = !sx;
     /* a thank-you link's note says what it comes off, so it never reads as applied on an Express */
     if (GIFT_OFF) $('#giftNote').innerHTML = t.gift === false
       ? '<b>Your $' + GIFT_OFF + ' thank-you is for a Full or Showroom.</b> Pick one of those to use it.'
@@ -1718,7 +1751,7 @@ const UTM = (() => {
     if (S.pet) add.push(CFG.addons.pet.note + ' +$' + CFG.addons.pet.price);
     if (S.shampoo && shOk()) add.push(CFG.addons.shampoo.note + ' +$' + CFG.addons.shampoo.price);
     if (add.length) lines.push('Add-ons: ' + add.join(', '));
-    lines.push('Site total shown: $' + total() + (giftOff() ? ' (with $' + Math.min(giftOff(), list) + ' thank-you)' : ''));
+    lines.push('Site total shown: $' + total() + (saleWins() ? ' (with $' + saleOff() + ' ' + saleOn(bookedServiceId()).name + ')' : giftOff() ? ' (with $' + Math.min(giftOff(), list) + ' thank-you)' : ''));
     var own = $('#bNotes').value.trim();
     if (own) lines.push('Note: ' + own);
     return {
