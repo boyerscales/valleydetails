@@ -410,6 +410,7 @@ footer .flogo{width:200px;height:auto}
 .deal-line{margin-top:12px;padding:11px 13px;border-radius:12px;background:#000;color:#fff;font-size:15px;line-height:1.35}
 .deal-line b{font-weight:800}
 .dpop{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.dpop:not(.open){pointer-events:none}
 .dpop-dim{position:absolute;inset:0;background:rgba(0,0,0,.62);opacity:0;transition:opacity .24s var(--in);touch-action:none}
 .dpop.open .dpop-dim{opacity:1;transition:opacity .4s var(--out)}
 .dpop-card{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 14px);max-height:calc(100dvh - 14px);overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);border-radius:20px 20px 0 0;outline:0;transform:translateY(104%);transition:transform .25s var(--in)}
@@ -1415,7 +1416,8 @@ const UTM = (() => {
 
   /* a price the live deal comes off: the old one struck through, then what you pay */
   function putPrice(el, list, off) {
-    var html = off > 0 && off < list ? '<s class="was">' + money(list) + '</s>' + money(list - off) : money(list);
+    var html = off > 0 && off < list ? '<s class="was" aria-label="was ' + money(list) + '">' + money(list) + '</s>' + money(list - off) : money(list);
+    if (!el.hasAttribute('data-shown')) el.setAttribute('data-shown', el.innerHTML);
     if (el.getAttribute('data-shown') === html) return;
     el.setAttribute('data-shown', html);
     el.innerHTML = html;
@@ -1625,6 +1627,7 @@ const UTM = (() => {
     var k = S.main, t = CFG.tiers[k], two = S.cars === 2, name = t.name + ', ' + sizeWord(S.size);
     $$('[data-price]').forEach(function (el) {
       var z = el.getAttribute('data-price'), x = saleOn(CFG.tiers[z].id);
+      if (x && S.cars === 2 && el.closest('#modal')) x = null;
       putPrice(el, prices(z)[S.size], x ? x.amount : 0);
     });
     var dk = saleKey(), dx = dk ? saleOn(CFG.tiers[dk].id) : null;
@@ -2380,11 +2383,11 @@ const UTM = (() => {
     dealCard.focus({ preventScroll: true });
   }
   function dealHide(then) {
-    if (dealPop.hidden) return;
+    if (dealPop.hidden || !dealPop.classList.contains('open')) return;
     dealPop.classList.remove('open');
     behind.forEach(function (el) { el.removeAttribute('inert'); });
     unlock();
-    setTimeout(function () { dealPop.hidden = true; }, 260);
+    setTimeout(function () { dealPop.hidden = true; }, reduce ? 0 : 260);
     if (then) then();
     else if (dealFocus && dealFocus.focus) dealFocus.focus({ preventScroll: true });
   }
