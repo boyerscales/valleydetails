@@ -312,6 +312,7 @@ footer .flogo{width:200px;height:auto}
 .check{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14.5px;line-height:1.3}
 .check input{flex:none;width:22px;height:22px;margin:0;accent-color:#111}
 .fine{margin-top:12px;font-size:13px;line-height:1.4;color:var(--mid)}
+.consent a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .sh-foot{flex:none;position:relative;z-index:1;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #e3e3e3;background:#fff}
 .f1{display:flex;align-items:center;gap:12px}
 .f1-l{flex:1;min-width:0;line-height:1.1}
@@ -816,6 +817,8 @@ footer .flogo{width:200px;height:auto}
           <div><span>Area</span><span>Elk Grove and south Sacramento</span></div>
           <div><span>Hours</span><span>8am to 8pm, every day</span></div>
           <a class="pol" href="/policy"><span>Policy</span><span>Policy and terms</span></a>
+          <a class="pol" href="/privacy/"><span>Privacy</span><span>Privacy Policy</span></a>
+          <a class="pol" href="/terms/"><span>Terms</span><span>Terms and texting</span></a>
         </div>
         <p class="tiny">&copy; 2026 Valley Details</p>
       </div>
@@ -920,7 +923,8 @@ footer .flogo{width:200px;height:auto}
         <div id="notePanel" hidden>
           <input class="inp" id="bNotes" name="notes" type="text" autocomplete="off" maxlength="150" placeholder="Spilled coffee, tight driveway, gate code" aria-label="Note for us" enterkeyhint="done">
         </div>
-        <label class="check"><input type="checkbox" id="bOptin" name="optin"><span>Text me open-slot deals. Reply STOP anytime.</span></label>
+        <p class="fine consent">By booking, you agree to get appointment texts from Valley Details at this number, like confirmations and reminders. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
+        <label class="check"><input type="checkbox" id="bOptin" name="optin"><span>Also text me open-slot deals from Valley Details, up to 4 a month. Not needed to book. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
         <p class="fine">No deposit. Pay when the car is done. Rescheduling is free. Canceling within 12 hours of your appointment is a <span data-cfg-m="cancelFee">$20</span> fee.</p>
       </form>
 
