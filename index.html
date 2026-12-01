@@ -400,6 +400,44 @@ footer .flogo{width:200px;height:auto}
   .next{min-width:108px;padding:0 18px}
 }
 
+/* ---------- a dated deal: shown only while the dashboard's calendar reply carries one ---------- */
+.was{display:inline-block;margin-right:.3em;font-size:.56em;font-weight:600;color:#8a8a8a;text-decoration:line-through;text-decoration-thickness:2px;vertical-align:.2em}
+.bar .was{color:#a3a3a3}
+.svc3 .chip.svc .was{font-size:.7em;margin-right:.22em;vertical-align:.1em}
+.chip.svc[aria-pressed="true"] .was{color:#bdbdbd}
+.cap-deal{pointer-events:auto;display:table;margin-bottom:12px;padding:8px 11px 7px;border-radius:7px;background:#fff;color:#000;font-size:14.5px;font-weight:700;line-height:1.2;text-shadow:none}
+.intro-deal{display:table;margin-bottom:22px;padding:9px 13px 8px;border-radius:8px;background:#fff;color:#000;font-size:16px;font-weight:700}
+.deal-line{margin-top:12px;padding:11px 13px;border-radius:12px;background:#000;color:#fff;font-size:15px;line-height:1.35}
+.deal-line b{font-weight:800}
+.dpop{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.dpop-dim{position:absolute;inset:0;background:rgba(0,0,0,.62);opacity:0;transition:opacity .24s var(--in);touch-action:none}
+.dpop.open .dpop-dim{opacity:1;transition:opacity .4s var(--out)}
+.dpop-card{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 14px);max-height:calc(100dvh - 14px);overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);border-radius:20px 20px 0 0;outline:0;transform:translateY(104%);transition:transform .25s var(--in)}
+.dpop.open .dpop-card{transform:none;transition:transform .58s var(--spring)}
+.dpop-x{position:absolute;top:10px;right:10px;z-index:2;background:rgba(255,255,255,.94)}
+.dpop-x svg{width:20px;height:20px}
+.dpop-pics{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#000}
+.dpop-pics figure{position:relative;aspect-ratio:1/1;overflow:hidden;background:#222}
+.dpop-pics img{width:100%;height:100%;object-fit:cover}
+.dpop-pics .tag{top:auto;bottom:8px;left:8px}
+.dpop-body{padding:16px 16px calc(12px + env(safe-area-inset-bottom))}
+.dpop-h{font-size:30px;font-weight:800;font-stretch:112%;line-height:1.04;letter-spacing:-.015em}
+.dpop-p{margin-top:8px;font-size:15.5px;line-height:1.4;color:#333}
+.dpop-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.dpop-prices li{min-width:0;padding:9px 4px 8px;border-radius:10px;background:#efefef;text-align:center}
+.dpop-prices span{display:block;font-size:12.5px;font-weight:600;color:var(--mid);white-space:nowrap}
+.dpop-prices b{display:block;margin-top:3px;font-size:22px;font-weight:800;font-stretch:112%;line-height:1.05;white-space:nowrap}
+.dpop-no{display:block;width:100%;min-height:44px;margin-top:4px;border:0;background:none;font-size:15px;font-weight:600;color:var(--mid)}
+@media (max-width:359px){.dpop-h{font-size:26px}.dpop-prices b{font-size:19px}}
+@media (min-width:900px){
+  .cap-deal{display:none}
+  .intro-deal{align-self:flex-start}
+  .dpop{align-items:center}
+  .dpop-card{width:440px;border-radius:20px;opacity:0;transform:translateY(26px) scale(.96);transition:transform .22s var(--in),opacity .2s var(--in);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .dpop.open .dpop-card{opacity:1;transform:none;transition:transform .55s var(--spring),opacity .25s var(--out)}
+  .dpop-body{padding-bottom:14px}
+}
+
 /* ---------- desktop: the stories in a phone-width column, the rest centered ---------- */
 @media (min-width:900px){
   :root{--hd:0px;--barh:0px}
@@ -489,6 +527,7 @@ footer .flogo{width:200px;height:auto}
 <div class="feed" id="feed">
 
   <div class="intro">
+    <a class="intro-deal" href="#showroom" data-goto="showroom" data-deal-tag hidden></a>
     <p class="intro-h" role="heading" aria-level="1">We come to you.</p>
     <p class="intro-p">Mobile car detailing in Elk Grove and south Sacramento. Your driveway, apartment lot or work.</p>
     <p class="intro-price"><b data-price="full">$150</b><span>Full detail, inside and out, <span data-size-name>sedan</span></span></p>
@@ -506,6 +545,7 @@ footer .flogo{width:200px;height:auto}
         <div class="cmp-line"></div>
       </div>
       <div class="cap">
+        <a class="cap-deal" href="#showroom" data-goto="showroom" data-deal-tag hidden></a>
         <h1 class="cap-h ph">We come to you.</h1>
         <p class="cap-q ph"><span>Elk Grove and south Sacramento</span><a href="#reviews" data-goto="reviews">5.0 on Google</a></p>
         <p class="cap-p ph">Tesla Model Y. Hair worked into the carpet, then cleared.</p>
@@ -581,6 +621,7 @@ footer .flogo{width:200px;height:auto}
   <section class="sec" id="prices">
     <div class="wrap pad">
       <h2 class="h rv">Which one is your car?</h2>
+      <p class="deal-line" id="dealLine" hidden></p>
       <div class="seg rv" data-seg="size" role="group" aria-label="Vehicle size">
         <button type="button" data-v="sedan" aria-pressed="true">Sedan</button>
         <button type="button" data-v="suv" aria-pressed="false">SUV</button>
@@ -834,6 +875,25 @@ footer .flogo{width:200px;height:auto}
   <a class="btn-call" href="tel:+19162490631">Call</a>
   <button type="button" class="book-btn" data-open="bar">Book</button>
 </nav>
+
+<!-- the deal pop-up: once per visitor per deal, only while the dashboard says a deal is live -->
+<div class="dpop" id="dealPop" hidden>
+  <div class="dpop-dim" data-deal-close></div>
+  <div class="dpop-card" id="dealCard" role="dialog" aria-modal="true" aria-labelledby="dealH" tabindex="-1">
+    <button type="button" class="ib dpop-x" data-deal-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="dpop-pics">
+      <figure><img data-src="assets/v3/jobs/camry/03.jpg" width="864" height="1080" alt="Camry cloth seat before, stains set in"><span class="tag">Before</span></figure>
+      <figure><img data-src="assets/v3/jobs/camry/05.jpg" width="864" height="1080" alt="The same Camry seats after"><span class="tag">After</span></figure>
+    </div>
+    <div class="dpop-body">
+      <p class="dpop-h" id="dealH"></p>
+      <p class="dpop-p" id="dealP"></p>
+      <ul class="dpop-prices" id="dealPrices"></ul>
+      <button type="button" class="book-btn big" id="dealBook">Book Showroom</button>
+      <button type="button" class="dpop-no" data-deal-close>Not now</button>
+    </div>
+  </div>
+</div>
 
 <!-- booking pop-up: step 1 picks a time from the real calendar, step 2 sends the booking -->
 <div class="modal" id="modal" hidden>
@@ -1353,6 +1413,16 @@ const UTM = (() => {
   function total() { return Math.max(0, baseTotal() + extras()); }
   function ready() { return cal.state === 'ready' && !!curSlot; }
 
+  /* a price the live deal comes off: the old one struck through, then what you pay */
+  function putPrice(el, list, off) {
+    var html = off > 0 && off < list ? '<s class="was">' + money(list) + '</s>' + money(list - off) : money(list);
+    if (el.getAttribute('data-shown') === html) return;
+    el.setAttribute('data-shown', html);
+    el.innerHTML = html;
+    el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip');
+  }
+  function cap1(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
+  function saleKey() { return Object.keys(CFG.tiers).filter(function (z) { return saleOn(CFG.tiers[z].id); })[0] || ''; }
   function put(el, text) {
     if (!el || el.textContent === text) return;
     el.textContent = text;
@@ -1553,7 +1623,17 @@ const UTM = (() => {
   }
   function render() {
     var k = S.main, t = CFG.tiers[k], two = S.cars === 2, name = t.name + ', ' + sizeWord(S.size);
-    $$('[data-price]').forEach(function (el) { put(el, money(prices(el.getAttribute('data-price'))[S.size])); });
+    $$('[data-price]').forEach(function (el) {
+      var z = el.getAttribute('data-price'), x = saleOn(CFG.tiers[z].id);
+      putPrice(el, prices(z)[S.size], x ? x.amount : 0);
+    });
+    var dk = saleKey(), dx = dk ? saleOn(CFG.tiers[dk].id) : null;
+    $$('[data-deal-tag]').forEach(function (el) {
+      el.textContent = dx ? money(dx.amount) + ' off a ' + CFG.tiers[dk].name + (dx.until ? ', book by ' + dx.until : '') : '';
+      el.hidden = !dx;
+    });
+    if (dx) $('#dealLine').innerHTML = '<b>' + esc(cap1(dx.name)) + ':</b> ' + esc(money(dx.amount)) + ' off a ' + esc(CFG.tiers[dk].name) + ' Detail' + (dx.until ? ' when you book by ' + esc(dx.until) : '') + '.';
+    $('#dealLine').hidden = !dx;
     $$('[data-size-name]').forEach(function (el) { el.textContent = sizeWord(S.size); });
     $$('[data-sale-tag]').forEach(function (el) {
       var x = saleOn(CFG.tiers[el.getAttribute('data-sale-tag')].id);
@@ -1563,7 +1643,7 @@ const UTM = (() => {
 
     /* bar */
     $('#barLabel').textContent = S.picked ? (two ? t.name + ', 2 cars' : name) : 'Full, ' + sizeWord(S.size);
-    put($('#barPrice'), money(S.picked ? listed() : prices('full')[S.size]));
+    putPrice($('#barPrice'), S.picked ? listed() : prices('full')[S.size], S.picked ? saleOff() : 0);
 
     /* step 1 */
     press($$('[data-svc]'), function (b) { return b.getAttribute('data-svc') === k; });
@@ -2269,8 +2349,66 @@ const UTM = (() => {
     note.hidden = false;
   })();
 
+  /* ---------- the deal pop-up: once per visitor per deal, a few seconds after the page opens ---------- */
+  var dealPop = $('#dealPop'), dealCard = $('#dealCard'), dealTimer = 0, dealTries = 0, dealFocus = null;
+  var ARRIVED = location.hash;                       /* read before the hash is cleared below */
+  function dealSeenKey(x) { return 'vdDealSeen:' + x.name + ':' + x.until + ':' + x.amount; }
+  function dealShow() {
+    dealTimer = 0;
+    var k = saleKey(), x = k ? saleOn(CFG.tiers[k].id) : null;
+    if (!x || DEMO || !dealPop.hidden) return;
+    try { if (localStorage.getItem(dealSeenKey(x))) return; } catch (_) {}
+    /* never on top of the booking pop-up or the logo's entrance: wait and try again a few times */
+    if (!modal.hidden || opening) { if (++dealTries < 6) dealTimer = setTimeout(dealShow, 2500); return; }
+    try { localStorage.setItem(dealSeenKey(x), String(Date.now())); } catch (_) {}
+    var t = CFG.tiers[k], p = prices(k);
+    $('#dealH').textContent = money(x.amount) + ' off a ' + t.name + ' Detail';
+    $('#dealP').textContent = cap1(x.name) + (x.until ? ', book by ' + x.until : '') + '. Carpets, mats and cloth seats shampooed with a hot water extractor, and steam on the vents and console.';
+    $('#dealPrices').innerHTML = Object.keys(CFG.sizes).map(function (z) {
+      var off = x.amount < p[z] ? x.amount : 0;
+      return '<li><span>' + esc(cap1(sizeWord(z))) + '</span><b>' + (off ? '<s class="was">' + money(p[z]) + '</s>' + money(p[z] - off) : money(p[z])) + '</b></li>';
+    }).join('');
+    $('#dealBook').textContent = 'Book ' + t.name;
+    $('#dealBook').setAttribute('data-tier', k);
+    $$('img[data-src]', dealPop).forEach(function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
+    dealFocus = d.activeElement;
+    dealPop.hidden = false;
+    lock();
+    behind.forEach(function (el) { el.setAttribute('inert', ''); });
+    void dealPop.offsetWidth;
+    dealPop.classList.add('open');
+    dealCard.focus({ preventScroll: true });
+  }
+  function dealHide(then) {
+    if (dealPop.hidden) return;
+    dealPop.classList.remove('open');
+    behind.forEach(function (el) { el.removeAttribute('inert'); });
+    unlock();
+    setTimeout(function () { dealPop.hidden = true; }, 260);
+    if (then) then();
+    else if (dealFocus && dealFocus.focus) dealFocus.focus({ preventScroll: true });
+  }
+  dealPop.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (e.target.closest('#dealBook')) { var k = e.target.closest('#dealBook').getAttribute('data-tier'); dealHide(function () { openSheet(k, $('#prices [data-open="' + k + '"]')); }); return; }
+    if (e.target.closest('[data-deal-close]')) dealHide();
+  });
+  dealPop.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); dealHide(); }
+    else if (e.key === 'Tab') {                    /* keep the keyboard inside the pop-up */
+      var f = $$('button', dealCard), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && (d.activeElement === a || d.activeElement === dealCard)) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && d.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  /* someone who came for the booking or straight to the deal's own tile already has it in front of them */
+  function dealArm() {
+    if (dealTimer || ARRIVED === '#book' || ARRIVED === '#showroom') return;
+    if (saleKey()) dealTimer = setTimeout(dealShow, 3500);
+  }
+
   /* the calendar loads with the page, so step 1 is ready by the time it opens */
-  load();
+  load().then(dealArm);
 
   /* a link that arrived with a #section: land there once, then clear it so a refresh starts at the top */
   if (location.hash) {
