@@ -69,7 +69,7 @@ Every day: **8:00 AM to 8:00 PM**
 | Heavy pet hair | +$40 | Add-on |
 | Seat or carpet shampoo on a Full or Interior Only | +$50 | Add-on |
 | Second car, same address | $25 off | Off the second car, Full or Showroom |
-| Anything smaller (just the inside, just the outside, a quick clean) | By quote | No price listed. Text (916) 753-7822 and we text you a price |
+| Anything smaller (just the inside, just the outside, a quick clean) | By quote | No price listed. Text (916) 249-0631 and we text you a price |
 
 ## 6. Attributes to switch on
 
