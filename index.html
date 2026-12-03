@@ -984,8 +984,7 @@ footer .flogo{width:200px;height:auto}
         <div id="notePanel" hidden>
           <input class="inp" id="bNotes" name="notes" type="text" autocomplete="off" maxlength="150" placeholder="Spilled coffee, tight driveway, gate code" aria-label="Note for us" enterkeyhint="done">
         </div>
-        <p class="fine consent">By booking, you agree to get appointment texts from Valley Details at this number, like confirmations and reminders. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
-        <label class="check"><input type="checkbox" id="bOptin" name="optin" checked><span>Also text me rebook reminders and deals from Valley Details, up to 4 a month. Not needed to book. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+        <p class="fine consent">By booking, you agree to get texts from Valley Details at this number: confirmations, reminders, and rebook reminders and deals (up to 4 a month). Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
         <p class="fine">No deposit. Pay when the car is done. Rescheduling is free. Canceling within 12 hours of your appointment is a <span data-cfg-m="cancelFee">$20</span> fee.</p>
       </form>
 
@@ -1848,7 +1847,7 @@ const UTM = (() => {
       sizes: sizes, quoted_total: list,
       mode: S.drop ? 'dropoff' : 'mobile', address: S.drop ? '' : $('#bAddr').value.trim(),
       notes: lines.join('\n').slice(0, 300),
-      sms_ok: $('#bOptin').checked,
+      sms_ok: true,
       ref: REF || undefined,
       promo: PROMO || '',
       gift: GIFT || undefined,
