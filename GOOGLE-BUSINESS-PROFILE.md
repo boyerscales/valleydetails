@@ -45,30 +45,27 @@ Every day: **8:00 AM to 8:00 PM**
 
 ## 4. Business description (620 of 750 characters)
 
-> Valley Details is a mobile car detailing service based in Elk Grove. We come to your driveway, apartment lot or workplace and detail your car right there. The Full cleans inside and out in about two hours, from $150 on a sedan. The Showroom adds a deep interior with hot water extractor shampoo and steam, from $250 on a sedan. The Express is a quick clean inside and out in about an hour, from $60 on a sedan. SUVs and trucks are priced by size, so you know what you pay before we show up. There is no deposit, and you pay when you see the car. No travel charge within 10 miles of Elk Grove. Open 8am to 8pm every day. Serving Sacramento, Laguna, Galt and Folsom. Book online.
+> Valley Details is a mobile car detailing service based in Elk Grove. We come to your driveway, apartment lot or workplace and detail your car right there. The Full is the deep clean, inside and out in about four hours, with hot water extractor shampoo and steam, from $150 on a sedan. The Express is a quicker pass on both sides in about an hour, from $50 on a sedan. SUVs and trucks are priced by size, so you know what you pay before we show up. There is no deposit, and you pay when you see the car. No travel charge within 10 miles of Elk Grove. Open 8am to 8pm every day. Serving Sacramento, Laguna, Galt and Folsom. Book online.
 
 ## 5. Services (add each with price)
 
 | Service | Price | Description |
 |---|---|---|
-| Express, Sedan/Coupe | $60 | A quick clean inside and out at your location, about 1 hour |
-| Express, SUV/Crossover | $70 | A quick clean inside and out at your location, about 1 hour |
-| Express, Truck/3-Row | $80 | A quick clean inside and out at your location, about 1 hour |
-| Full, Sedan/Coupe | $150 | Inside and out at your location, about 2 hours |
-| Full, SUV/Crossover | $170 | Inside and out at your location, about 2 hours |
-| Full, Truck/3-Row | $190 | Inside and out at your location, about 2 hours |
-| Showroom, Sedan/Coupe | $250 | Everything in Full plus the deep interior: carpets, mats and cloth seats shampooed with a hot water extractor, steam on vents, cupholders, console, seat rails and door pockets, set-in stains worked on. About 3.5 to 4 hours |
-| Showroom, SUV/Crossover | $280 | Same as above |
-| Showroom, Truck/3-Row | $310 | Same as above |
-| Interior Only, Sedan/Coupe | $100 | The whole inside of the Full, nothing outside, about 90 minutes |
-| Interior Only, SUV/Crossover | $110 | Same as above |
-| Interior Only, Truck/3-Row | $120 | Same as above |
+| Express, Sedan/Coupe | $50 | A quicker pass on both sides at your location, about 1 hour |
+| Express, SUV/Crossover | $60 | A quicker pass on both sides at your location, about 1 hour |
+| Express, Truck/3-Row | $70 | A quicker pass on both sides at your location, about 1 hour |
+| Full, Sedan/Coupe | $150 | The deep clean, inside and out: carpets, mats and cloth seats shampooed with a hot water extractor, steam on vents, cupholders, console, seat rails and door pockets, set-in stains worked on, outside hand washed. About 4 hours |
+| Full, SUV/Crossover | $160 | Same as above |
+| Full, Truck/3-Row | $170 | Same as above |
+| Interior Only, Sedan/Coupe | $85 | Deep clean inside, nothing outside, about 90 minutes |
+| Interior Only, SUV/Crossover | $95 | Same as above |
+| Interior Only, Truck/3-Row | $105 | Same as above |
 | Exterior Only, Sedan/Coupe | $75 | The whole outside of the Full, nothing inside, about 1 hour |
 | Exterior Only, SUV/Crossover | $85 | Same as above |
 | Exterior Only, Truck/3-Row | $95 | Same as above |
 | Heavy pet hair | +$40 | Add-on |
-| Seat or carpet shampoo on a Full or Interior Only | +$50 | Add-on |
-| Second car, same address | $25 off | Off the second car, Full or Showroom |
+| Seat or carpet shampoo on an Interior Only | +$50 | Add-on |
+| Second car, same address | $25 off | Off the second car, Full |
 | Anything smaller (just the inside, just the outside, a quick clean) | By quote | No price listed. Text (916) 249-0631 and we text you a price |
 
 ## 6. Attributes to switch on

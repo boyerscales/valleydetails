@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Valley Details | Mobile Car Detailing in Elk Grove, CA</title>
-<meta name="description" content="Mobile car detailing in Elk Grove and south Sacramento. We come to you. Express from $60, Full from $150, Showroom from $250. No deposit, you pay when the car is done. (916) 249-0631.">
+<meta name="description" content="Mobile car detailing in Elk Grove and south Sacramento. We come to you. Express from $50, Full from $150. No deposit, you pay when the car is done. (916) 249-0631.">
 <link rel="canonical" href="https://valleydetails.site/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://valleydetails.site/">
 <meta property="og:title" content="Valley Details | Mobile Car Detailing in Elk Grove">
-<meta property="og:description" content="We come to you, in Elk Grove and south Sacramento. Express from $60, Full from $150, Showroom from $250. Book online or call (916) 249-0631.">
+<meta property="og:description" content="We come to you, in Elk Grove and south Sacramento. Express from $50, Full from $150. Book online or call (916) 249-0631.">
 <meta property="og:image" content="https://valleydetails.site/assets/logo-social.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Valley Details | Mobile Car Detailing in Elk Grove">
-<meta name="twitter:description" content="We come to you, in Elk Grove and south Sacramento. Express from $60, Full from $150, Showroom from $250. Book online or call (916) 249-0631.">
+<meta name="twitter:description" content="We come to you, in Elk Grove and south Sacramento. Express from $50, Full from $150. Book online or call (916) 249-0631.">
 <meta name="twitter:image" content="https://valleydetails.site/assets/logo-social.png">
 <meta name="theme-color" content="#000000">
 <meta name="format-detection" content="telephone=no">
@@ -174,6 +174,11 @@ ul,ol{list-style:none;padding:0}
 
 /* which one is your car */
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+/* one photo tile: the picture on the left, the price and Book on the right */
+.tile.wide{grid-column:1/-1;display:grid;grid-template-columns:44% 1fr;grid-template-rows:1fr auto}
+.tile.wide figure{grid-row:1/3;aspect-ratio:auto;min-height:220px}
+.tile.wide figure img{position:absolute;inset:0}
+.tile.wide .t-for{min-height:0}
 .tile{display:flex;flex-direction:column;min-width:0;background:var(--fill);border-radius:14px;overflow:hidden}
 .tile figure{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ddd}
 .tile figure img{width:100%;height:100%;object-fit:cover}
@@ -197,7 +202,7 @@ ul,ol{list-style:none;padding:0}
 .inc li{margin-top:6px;font-size:14.5px;line-height:1.3}
 .inc-one{margin-top:4px}
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-/* the smaller jobs: one compact row each under the two photo tiles */
+/* the smaller jobs: one compact row each under the Full tile */
 .x-lb{margin-top:18px;font-size:13.5px;font-weight:600;color:var(--mid)}
 .xrow{display:flex;align-items:center;gap:10px;margin-top:8px;padding:12px;border-radius:14px;background:var(--fill)}
 .x-txt{flex:1;min-width:0}
@@ -329,8 +334,7 @@ footer .flogo{width:200px;height:auto}
 .svc3 .chip.svc b{font-size:18px}
 /* five services: the three packages across the top, the two single-side jobs under them, so both rows fill the width */
 .svc3{grid-template-columns:repeat(6,1fr)}
-.svc3 .chip.svc{grid-column:span 2}
-.svc3 .chip.svc.half{grid-column:span 3}
+.svc3 .chip.svc{grid-column:span 3}
 /* from 370px up the three vehicle sizes are equal thirds, so their gaps line up with the packages above; narrower phones keep the wide last chip so "Truck or 3-row" fits */
 @media (min-width:370px){.c3s{grid-template-columns:1fr 1fr 1fr}.c3s .chip{font-size:14.5px}}
 .done{padding:6px 0 10px}
@@ -528,7 +532,7 @@ footer .flogo{width:200px;height:auto}
 <div class="feed" id="feed">
 
   <div class="intro">
-    <a class="intro-deal" href="#showroom" data-goto="showroom" data-deal-tag hidden></a>
+    <a class="intro-deal" href="#prices" data-goto="prices" data-deal-tag hidden></a>
     <p class="intro-h" role="heading" aria-level="1">We come to you.</p>
     <p class="intro-p">Mobile car detailing in Elk Grove and south Sacramento. Your driveway, apartment lot or work.</p>
     <p class="intro-price"><b data-price="full">$150</b><span>Full detail, inside and out, <span data-size-name>sedan</span></span></p>
@@ -546,7 +550,7 @@ footer .flogo{width:200px;height:auto}
         <div class="cmp-line"></div>
       </div>
       <div class="cap">
-        <a class="cap-deal" href="#showroom" data-goto="showroom" data-deal-tag hidden></a>
+        <a class="cap-deal" href="#prices" data-goto="prices" data-deal-tag hidden></a>
         <h1 class="cap-h ph">We come to you.</h1>
         <p class="cap-q ph"><span>Elk Grove and south Sacramento</span><a href="#reviews" data-goto="reviews">5.0 on Google</a></p>
         <p class="cap-p ph">Tesla Model Y. Hair worked into the carpet, then cleared.</p>
@@ -630,27 +634,16 @@ footer .flogo{width:200px;height:auto}
       </div>
 
       <div class="pick rv">
-        <article class="tile" id="full">
-          <figure><img src="assets/v3/work/cruze-floor-before.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="A Cruze floor before a detail, crumbs on the carpet"><span class="tag">Before</span></figure>
+        <article class="tile wide" id="full">
+          <figure><img src="assets/v3/jobs/camry/01.jpg" width="864" height="1080" loading="lazy" decoding="async" alt="2013 Toyota Camry cloth seats before a detail, stains set in"><span class="tag">Before</span></figure>
           <div class="t-body">
             <h3 class="t-name">Full</h3>
-            <p class="t-for">The whole car, inside and out.</p>
+            <p class="t-for">The deep clean, inside and out.</p>
             <b class="t-price" data-price="full">$150</b>
-            <span class="t-time">About 2 hours</span>
-            <button type="button" class="btn btn-o" data-open="full">Book Full</button>
+            <span class="t-time">About 4 hours</span>
+            <button type="button" class="btn btn-k" data-open="full">Book Full</button>
           </div>
           <button type="button" class="inc-btn" data-inc="incFull" aria-expanded="false" aria-controls="incFull">What's included<span class="pm" aria-hidden="true"></span></button>
-        </article>
-        <article class="tile" id="showroom">
-          <figure><img src="assets/v3/jobs/camry/01.jpg" width="864" height="1080" loading="lazy" decoding="async" alt="2013 Toyota Camry cloth seats before a detail, stains set in"><span class="tag">Before</span><span class="tag deal" data-sale-tag="showroom" hidden></span></figure>
-          <div class="t-body">
-            <h3 class="t-name">Showroom</h3>
-            <p class="t-for">Stains and ground-in dirt.</p>
-            <b class="t-price" data-price="showroom">$250</b>
-            <span class="t-time">3.5 to 4 hours</span>
-            <button type="button" class="btn btn-k" data-open="showroom">Book Showroom</button>
-          </div>
-          <button type="button" class="inc-btn" data-inc="incShowroom" aria-expanded="false" aria-controls="incShowroom">What's included<span class="pm" aria-hidden="true"></span></button>
         </article>
 
         <div class="inc" id="incFull" hidden>
@@ -661,6 +654,9 @@ footer .flogo{width:200px;height:auto}
               <ul>
                 <li>Vacuumed from the seats to the trunk.</li>
                 <li>Pet hair and grit lifted out.</li>
+                <li>Carpets, mats and cloth seats shampooed with a hot water extractor.</li>
+                <li>Steam on the vents, cupholders, console, seat rails and door pockets.</li>
+                <li>Set-in stains worked on. If one will not come out, we tell you before we start.</li>
                 <li>Leather cleaned and conditioned.</li>
                 <li>Dash, console, doors and vents wiped down.</li>
                 <li>Glass and mirrors.</li>
@@ -678,32 +674,23 @@ footer .flogo{width:200px;height:auto}
             </div>
           </div>
         </div>
-        <div class="inc" id="incShowroom" hidden>
-          <h3>Showroom</h3>
-          <ul class="inc-one">
-            <li>Everything in Full, plus the deep interior.</li>
-            <li>Carpets, mats and cloth seats shampooed with a hot water extractor.</li>
-            <li>Steam on the vents, cupholders, console, seat rails and door pockets.</li>
-            <li>Set-in stains worked on. If one will not come out, we tell you before we start.</li>
-          </ul>
-        </div>
       </div>
 
       <p class="x-lb rv">Something smaller</p>
       <article class="xrow rv" id="express">
         <div class="x-txt">
           <h3 class="x-name">Express</h3>
-          <p class="x-for">Quick vacuum, wipe-down and hand wash, for a car in decent shape. About an hour.</p>
+          <p class="x-for">A quicker pass on both sides, for a car in decent shape. About an hour.</p>
         </div>
-        <b class="x-price" data-price="express">$60</b>
+        <b class="x-price" data-price="express">$50</b>
         <button type="button" class="btn btn-o" data-open="express" aria-label="Book Express">Book</button>
       </article>
       <article class="xrow rv" id="interior">
         <div class="x-txt">
           <h3 class="x-name">Interior Only</h3>
-          <p class="x-for">The whole inside of the Full, nothing outside. About 90 minutes.</p>
+          <p class="x-for">Deep clean inside, nothing outside. About 90 minutes.</p>
         </div>
-        <b class="x-price" data-price="interior">$100</b>
+        <b class="x-price" data-price="interior">$85</b>
         <button type="button" class="btn btn-o" data-open="interior" aria-label="Book Interior Only">Book</button>
       </article>
       <article class="xrow rv" id="exterior">
@@ -838,7 +825,7 @@ footer .flogo{width:200px;height:auto}
         <details><summary>What do you need from me?<span class="pm" aria-hidden="true"></span></summary><p class="a">A parking spot, an outside spigot and an outdoor outlet. We bring the equipment, and we take <span data-cfg-m="hookupOff">$5</span> off for using them. Not sure you have them? Say so when you book and we will text you before we drive over to sort it out.</p></details>
         <details><summary>When do I pay?<span class="pm" aria-hidden="true"></span></summary><p class="a">When the car is done. There is no deposit. You look the car over, then you pay: cash, Zelle, Cash App, Venmo, Apple Pay or card.</p></details>
         <details><summary>What if it rains, or I need to move it?<span class="pm" aria-hidden="true"></span></summary><p class="a">If the forecast looks bad we text you the day before and move you to the next open slot for free. Rescheduling is free. Canceling within 12 hours of your appointment is a <span data-cfg-m="cancelFee">$20</span> fee.</p></details>
-        <details><summary>Is there a deal for two cars?<span class="pm" aria-hidden="true"></span></summary><p class="a">Yes. Two cars at the same address: <span data-cfg-m="secondCarOff">$25</span> off the second car on a Full or Showroom.</p></details>
+        <details><summary>Is there a deal for two cars?<span class="pm" aria-hidden="true"></span></summary><p class="a">Yes. Two cars at the same address: <span data-cfg-m="secondCarOff">$25</span> off the second car on a Full.</p></details>
       </div>
     </div>
   </section>
@@ -890,7 +877,7 @@ footer .flogo{width:200px;height:auto}
       <p class="dpop-h" id="dealH"></p>
       <p class="dpop-p" id="dealP"></p>
       <ul class="dpop-prices" id="dealPrices"></ul>
-      <button type="button" class="book-btn big" id="dealBook">Book Showroom</button>
+      <button type="button" class="book-btn big" id="dealBook">Book</button>
       <button type="button" class="dpop-no" data-deal-close>Not now</button>
     </div>
   </div>
@@ -921,10 +908,9 @@ footer .flogo{width:200px;height:auto}
         <p class="note" id="slotNote" role="alert" hidden></p>
         <p class="lb" id="lbSvc"><span>Service</span></p>
         <div class="chips svc3" role="group" aria-labelledby="lbSvc">
-          <button type="button" class="chip svc" data-svc="express" aria-pressed="false"><span>Express</span><b data-price="express">$60</b></button>
+          <button type="button" class="chip svc" data-svc="express" aria-pressed="false"><span>Express</span><b data-price="express">$50</b></button>
           <button type="button" class="chip svc" data-svc="full" aria-pressed="true"><span>Full</span><b data-price="full">$150</b></button>
-          <button type="button" class="chip svc" data-svc="showroom" aria-pressed="false"><span>Showroom</span><b data-price="showroom">$250</b></button>
-          <button type="button" class="chip svc half" data-svc="interior" aria-pressed="false"><span>Interior only</span><b data-price="interior">$100</b></button>
+          <button type="button" class="chip svc half" data-svc="interior" aria-pressed="false"><span>Interior only</span><b data-price="interior">$85</b></button>
           <button type="button" class="chip svc half" data-svc="exterior" aria-pressed="false"><span>Exterior only</span><b data-price="exterior">$75</b></button>
         </div>
         <p class="lb" id="lbSize"><span id="lbSizeText">Vehicle</span></p>
@@ -974,10 +960,10 @@ footer .flogo{width:200px;height:auto}
           <p class="say" id="waterNote" role="status" hidden>No problem. We will text you before we drive over to sort it out.</p>
         </div>
         <div id="addWrap">
-          <button type="button" class="addrow" id="addToggle" aria-expanded="false" aria-controls="addPanel"><span id="addLabel">Add pet hair or shampoo</span><span class="pm" aria-hidden="true"></span></button>
+          <button type="button" class="addrow" id="addToggle" aria-expanded="false" aria-controls="addPanel"><span id="addLabel">Add heavy pet hair</span><span class="pm" aria-hidden="true"></span></button>
           <div id="addPanel" hidden>
             <button type="button" class="sw" role="switch" aria-checked="false" data-addon="pet"><span>Heavy pet hair <b data-addon-price="pet">$40</b></span><em></em></button>
-            <button type="button" class="sw" role="switch" aria-checked="false" data-addon="shampoo"><span>Seat or carpet shampoo <b data-addon-price="shampoo">$50</b></span><em></em></button>
+            <button type="button" class="sw" role="switch" aria-checked="false" data-addon="shampoo" hidden><span>Seat or carpet shampoo <b data-addon-price="shampoo">$50</b></span><em></em></button>
           </div>
         </div>
         <button type="button" class="addrow" id="noteToggle" aria-expanded="false" aria-controls="notePanel"><span>Add a note</span><span class="pm" aria-hidden="true"></span></button>
@@ -1041,14 +1027,12 @@ footer .flogo{width:200px;height:auto}
   "@type": "OfferCatalog",
   "name": "Detailing services",
   "itemListElement": [
-   {"@type": "Offer", "name": "Express Detail", "description": "A quick clean inside and out at your location, about 1 hour. Quick vacuum of the seats and floors, dash, console and doors wiped down, hand wash outside.", "priceCurrency": "USD", "price": "60",
-    "priceSpecification": {"@type": "PriceSpecification", "minPrice": "60", "maxPrice": "80", "priceCurrency": "USD"}},
-   {"@type": "Offer", "name": "Full Detail", "description": "Inside and out at your location, about 2 hours. Vacuumed from the seats to the trunk, pet hair and grit lifted out, leather cleaned and conditioned, hand washed, wheels and tires degreased, bugs and tar taken off, tires dressed, glass and door jambs.", "priceCurrency": "USD", "price": "150",
-    "priceSpecification": {"@type": "PriceSpecification", "minPrice": "150", "maxPrice": "190", "priceCurrency": "USD"}},
-   {"@type": "Offer", "name": "Showroom Detail", "description": "Everything in Full, plus the deep interior, about 3.5 to 4 hours. Carpets, mats and cloth seats shampooed with a hot water extractor, steam on the vents, cupholders, console, seat rails and door pockets, set-in stains worked on.", "priceCurrency": "USD", "price": "250",
-    "priceSpecification": {"@type": "PriceSpecification", "minPrice": "250", "maxPrice": "310", "priceCurrency": "USD"}},
-   {"@type": "Offer", "name": "Interior Only", "description": "The whole inside of the Full Detail at your location, nothing outside, about 90 minutes.", "priceCurrency": "USD", "price": "100",
-    "priceSpecification": {"@type": "PriceSpecification", "minPrice": "100", "maxPrice": "120", "priceCurrency": "USD"}},
+   {"@type": "Offer", "name": "Express Detail", "description": "A quicker pass on both sides at your location, about 1 hour. Quick vacuum of the seats and floors, dash, console and doors wiped down, hand wash outside.", "priceCurrency": "USD", "price": "50",
+    "priceSpecification": {"@type": "PriceSpecification", "minPrice": "50", "maxPrice": "70", "priceCurrency": "USD"}},
+   {"@type": "Offer", "name": "Full Detail", "description": "The deep clean, inside and out at your location, about 4 hours. Vacuumed from the seats to the trunk, carpets, mats and cloth seats shampooed with a hot water extractor, steam on the vents, cupholders, console, seat rails and door pockets, set-in stains worked on, leather cleaned and conditioned, hand washed, wheels and tires degreased, bugs and tar taken off, tires dressed, glass and door jambs.", "priceCurrency": "USD", "price": "150",
+    "priceSpecification": {"@type": "PriceSpecification", "minPrice": "150", "maxPrice": "170", "priceCurrency": "USD"}},
+   {"@type": "Offer", "name": "Interior Only", "description": "Deep clean inside at your location, nothing outside, about 90 minutes.", "priceCurrency": "USD", "price": "85",
+    "priceSpecification": {"@type": "PriceSpecification", "minPrice": "85", "maxPrice": "105", "priceCurrency": "USD"}},
    {"@type": "Offer", "name": "Exterior Only", "description": "The whole outside of the Full Detail at your location, nothing inside, about 1 hour.", "priceCurrency": "USD", "price": "75",
     "priceSpecification": {"@type": "PriceSpecification", "minPrice": "75", "maxPrice": "95", "priceCurrency": "USD"}}
   ]
@@ -1077,10 +1061,9 @@ const CFG = {
   TEXT_TEXT  : '(916) 249-0631',
 
   /* --- what we sell ----------------------------------------------------
-     Five services. The names on the page match the dashboard's service ids:
+     Four services. The names on the page match the dashboard's service ids:
        Express       books service_id 'express'  (two cars: 'express2')
-       Full          books service_id 'full'     (two cars: 'full2')
-       Showroom      books service_id 'showroom' (two cars: 'showroom2')
+       Full          books service_id 'full'     (two cars: 'full2'), the deep clean
        Interior Only books service_id 'interior' (two cars: 'interior2')
        Exterior Only books service_id 'exterior' (two cars: 'exterior2')
      Prices and minutes here are the fallback. When the calendar's reply lists
@@ -1093,16 +1076,13 @@ const CFG = {
   tiers: {
     express:  { id:'express',  pairId:'express2',  name:'Express',  label:'Express Detail',  pairLabel:'Two Express Details',
                 what:'quick clean, inside + outside', minutes:60, pairMinutes:120, pairOff:0, gift:false,
-                price:{ sedan:60, suv:70, truck:80 } },
+                price:{ sedan:50, suv:60, truck:70 } },
     full:     { id:'full',     pairId:'full2',     name:'Full',     label:'Full Detail',     pairLabel:'Two Full Details',
-                what:'inside + outside', minutes:120, pairMinutes:240,
-                price:{ sedan:150, suv:170, truck:190 } },
-    showroom: { id:'showroom', pairId:'showroom2', name:'Showroom', label:'Showroom Detail', pairLabel:'Two Showroom Details',
-                what:'deep interior, extractor + steam', minutes:240, pairMinutes:480,
-                price:{ sedan:250, suv:280, truck:310 } },
+                what:'deep clean, extractor + steam, inside + outside', minutes:240, pairMinutes:480,
+                price:{ sedan:150, suv:160, truck:170 } },
     interior: { id:'interior', pairId:'interior2', name:'Interior Only', label:'Interior Only', pairLabel:'Two Interior Only',
                 what:'inside only', minutes:90, pairMinutes:180, pairOff:0, gift:false,
-                price:{ sedan:100, suv:110, truck:120 } },
+                price:{ sedan:85, suv:95, truck:105 } },
     exterior: { id:'exterior', pairId:'exterior2', name:'Exterior Only', label:'Exterior Only', pairLabel:'Two Exterior Only',
                 what:'outside only', minutes:60, pairMinutes:120, pairOff:0, gift:false,
                 price:{ sedan:75, suv:85, truck:95 } }
@@ -1116,7 +1096,7 @@ const CFG = {
      and are settled in person. */
   addons: {
     pet:     { name:'Heavy pet hair',         note:'heavy pet hair',         price:40 },
-    shampoo: { name:'Seat or carpet shampoo', note:'seat or carpet shampoo', price:50 }   /* Full and Interior Only. Showroom already includes it. */
+    shampoo: { name:'Seat or carpet shampoo', note:'seat or carpet shampoo', price:50 }   /* Interior Only. The Full already includes it. */
   },
   hookupOff: 5,          /* off for using the customer's spigot and outlet */
   secondCarOff: 25,      /* fallback; the dashboard's pairOff wins when it sends one */
@@ -1391,7 +1371,7 @@ const UTM = (() => {
   }
 
   function sizeWord(z) { return CFG.sizes[z].word; }
-  function shOk() { return S.main === 'full' || S.main === 'interior'; }
+  function shOk() { return S.main === 'interior'; }
   function hookup() { return !S.drop && S.water === 'yes' ? CFG.hookupOff : 0; }
   /* The listed price, before any thank-you gift: this is what the dashboard works out
      for the job from service_id and sizes. Two cars: each by its own size, less the
@@ -1400,7 +1380,7 @@ const UTM = (() => {
     var p = prices(S.main);
     return S.cars === 2 ? p[S.size] + p[S.size2] - pairOff(S.main) : p[S.size];
   }
-  /* A thank-you link's money comes off once per booking, on a Full or a Showroom. */
+  /* A thank-you link's money comes off once per booking, on a Full. */
   function giftOff() { return CFG.tiers[S.main].gift === false ? 0 : (GIFT_OFF || 0); }
   /* The sale comes off once per booking, two cars or one. The dashboard gives one discount, the
      biggest, so a sale and a thank-you never add up. */
@@ -1632,6 +1612,7 @@ const UTM = (() => {
     var dk = saleKey(), dx = dk ? saleOn(CFG.tiers[dk].id) : null;
     $$('[data-deal-tag]').forEach(function (el) {
       el.textContent = dx ? money(dx.amount) + ' off a ' + CFG.tiers[dk].name + (dx.until ? ', book by ' + dx.until : '') : '';
+      el.setAttribute('data-goto', dx ? dk : 'prices'); el.setAttribute('href', '#' + (dx ? dk : 'prices'));
       el.hidden = !dx;
     });
     if (dx) $('#dealLine').innerHTML = '<b>' + esc(cap1(dx.name)) + ':</b> ' + esc(money(dx.amount)) + ' off a ' + esc(CFG.tiers[dk].name) + ' Detail' + (dx.until ? ' when you book by ' + esc(dx.until) : '') + '.';
@@ -1691,8 +1672,8 @@ const UTM = (() => {
     sn.hidden = !sx;
     /* a thank-you link's note says what it comes off, so it never reads as applied on an Express */
     if (GIFT_OFF) $('#giftNote').innerHTML = t.gift === false
-      ? '<b>Your $' + GIFT_OFF + ' thank-you is for a Full or Showroom.</b> Pick one of those to use it.'
-      : '<b>Your $' + GIFT_OFF + ' thank-you is applied.</b> It comes off a Full or Showroom you book' + (GIFT_UNTIL ? ' by ' + esc(GIFT_UNTIL) : '') + '.';
+      ? '<b>Your $' + GIFT_OFF + ' thank-you is for a Full.</b> Pick the Full to use it.'
+      : '<b>Your $' + GIFT_OFF + ' thank-you is applied.</b> It comes off a Full you book' + (GIFT_UNTIL ? ' by ' + esc(GIFT_UNTIL) : '') + '.';
     if (S.tried) missing(false);
   }
 
@@ -1986,7 +1967,7 @@ const UTM = (() => {
       GIFT = ''; GIFT_OFF = 0;
       $('#giftNote').hidden = true;
     } else if (GIFT_OFF) {
-      g.innerHTML = '<b>Your $' + GIFT_OFF + ' thank-you is still good</b> for a Full or Showroom' + (GIFT_UNTIL ? ' by ' + esc(GIFT_UNTIL) : '') + '.';
+      g.innerHTML = '<b>Your $' + GIFT_OFF + ' thank-you is still good</b> for a Full' + (GIFT_UNTIL ? ' by ' + esc(GIFT_UNTIL) : '') + '.';
       g.hidden = false;
     }
     /* the time is theirs now: grey it here, clear the pick, and fetch the calendar again behind the confirmation */
@@ -2009,13 +1990,15 @@ const UTM = (() => {
     try { window.scrollTo({ top: y, behavior: instant ? 'instant' : reduce ? 'auto' : 'smooth' }); } catch (_) { window.scrollTo(0, y); }
   }
   /* #book opens the booking pop-up: texts and thank-you links already in customers'
-     phones point at valleydetails.site/#book. Old section names still land somewhere. */
-  var ALIAS = { top: 'feed', services: 'prices', work: 'proof' };
+     phones point at valleydetails.site/#book. Old section names still land somewhere.
+     #showroom (old ads) lands on the prices, which open on the Full (the deep clean now) with what's included open. */
+  var ALIAS = { top: 'feed', services: 'prices', work: 'proof', showroom: 'prices' };
   function route(hash, instant) {
     var id = '';
     try { id = decodeURIComponent(String(hash || '').replace(/^#/, '')); } catch (_) {}
     if (!id) return false;
     if (id === 'book') { openSheet('bar'); return true; }
+    if (id === 'showroom') { var inc = d.getElementById('incFull'); inc.hidden = false; $('[data-inc="incFull"]').setAttribute('aria-expanded', 'true'); }
     id = ALIAS[id] || id;
     if (!d.getElementById(id)) return false;
     go(id, instant);
@@ -2336,7 +2319,7 @@ const UTM = (() => {
         }
         until = until.replace(/[^A-Za-z0-9 ,]/g, '').trim().slice(0, 20);
         GIFT_UNTIL = until;
-        note.innerHTML = '<b>Your $' + off + ' thank-you is applied.</b> It comes off a Full or Showroom you book' + (until ? ' by ' + until : '') + '.';
+        note.innerHTML = '<b>Your $' + off + ' thank-you is applied.</b> It comes off a Full you book' + (until ? ' by ' + until : '') + '.';
         note.hidden = false;
         GIFT_OFF = off;
         render();
@@ -2365,7 +2348,7 @@ const UTM = (() => {
     try { localStorage.setItem(dealSeenKey(x), String(Date.now())); } catch (_) {}
     var t = CFG.tiers[k], p = prices(k);
     $('#dealH').textContent = money(x.amount) + ' off a ' + t.name + ' Detail';
-    $('#dealP').textContent = cap1(x.name) + (x.until ? ', book by ' + x.until : '') + '. Carpets, mats and cloth seats shampooed with a hot water extractor, and steam on the vents and console.';
+    $('#dealP').textContent = cap1(x.name) + (x.until ? ', book by ' + x.until : '') + '.';
     $('#dealPrices').innerHTML = Object.keys(CFG.sizes).map(function (z) {
       var off = x.amount < p[z] ? x.amount : 0;
       return '<li><span>' + esc(cap1(sizeWord(z))) + '</span><b>' + (off ? '<s class="was">' + money(p[z]) + '</s>' + money(p[z] - off) : money(p[z])) + '</b></li>';
@@ -2405,7 +2388,8 @@ const UTM = (() => {
   });
   /* someone who came for the booking or straight to the deal's own tile already has it in front of them */
   function dealArm() {
-    if (dealTimer || ARRIVED === '#book' || ARRIVED === '#showroom') return;
+    var at = ARRIVED.replace(/^#/, '');
+    if (dealTimer || at === 'book' || (at && (ALIAS[at] || at) === saleKey())) return;
     if (saleKey()) dealTimer = setTimeout(dealShow, 3500);
   }
 

@@ -70,31 +70,30 @@ plates and trim are exactly what car people notice.
 
 ## Pricing
 
-Menu live 2026-11-15 (it replaced the one-day two-tier menu of 2026-11-14). Five services, three sizes each, all booked on the page. The names on the page match the dashboard's service ids. The business does not do ceramic, sealant, paint correction or PPF.
+Menu changed 2026-12-02: the Showroom is gone and the Full is now the deep clean (4 hours). Four services, three sizes each, all booked on the page. Old links to #showroom land on the prices with the Full's "What's included" open. The names on the page match the dashboard's service ids. The business does not do ceramic, sealant, paint correction or PPF.
 
 
 | Service | `id` | Two-car `id` | Time | Sedan | SUV | Truck / 3-row |
 |---|---|---|---|---|---|---|
-| Express (quick clean, inside and out) | `express` | `express2` | about 1 hour | $60 | $70 | $80 |
-| Full (inside and out) | `full` | `full2` | about 2 hours | $150 | $170 | $190 |
-| Showroom (Full plus the deep interior) | `showroom` | `showroom2` | about 3.5 to 4 hours | $250 | $280 | $310 |
-| Interior Only (the inside of the Full) | `interior` | `interior2` | about 90 minutes | $100 | $110 | $120 |
+| Express (a quicker pass on both sides) | `express` | `express2` | about 1 hour | $50 | $60 | $70 |
+| Full (the deep clean, inside and out) | `full` | `full2` | about 4 hours | $150 | $160 | $170 |
+| Interior Only (deep clean inside) | `interior` | `interior2` | about 90 minutes | $85 | $95 | $105 |
 | Exterior Only (the outside of the Full) | `exterior` | `exterior2` | about 1 hour | $75 | $85 | $95 |
 
-The Showroom's deep interior: carpets, mats and cloth seats shampooed with a hot water
+The Full's deep interior: carpets, mats and cloth seats shampooed with a hot water
 extractor; steam on vents, cupholders, console, seat rails and door pockets; set-in
-stains worked on.
+stains worked on. No wax on any service.
 
-Add-ons: heavy pet hair $40. Seat or carpet shampoo on a Full or Interior Only $50.
+Add-ons: heavy pet hair $40. Seat or carpet shampoo on an Interior Only $50 (the Full includes it).
 
 Standing discounts:
-- **$25 off the second car** at the same address, on a Full or Showroom. No second-car discount on Express, Interior Only or Exterior Only.
+- **$25 off the second car** at the same address, on a Full. No second-car discount on Express, Interior Only or Exterior Only.
 - **$5 off** for using the customer's outside spigot and outdoor outlet.
 - **Referral, $20 each way.**
 
-There is no quote sheet any more: the $60 Express took its place and books like the
+There is no quote sheet any more: the Express took its place and books like the
 others. Interior Only and Exterior Only are back on the page as bookable rows next to
-Express (2026-11-15). A thank-you gift link takes money off a Full or Showroom only.
+Express (2026-11-15). A thank-you gift link takes money off a Full only.
 
 Policies: no deposit, pay when the car is done (cash, Zelle, Cash App, Venmo, Apple Pay
 or card). Rescheduling is free. Canceling within 12 hours of the appointment is a $20
