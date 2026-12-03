@@ -656,7 +656,7 @@ footer .flogo{width:200px;height:auto}
                 <li>Pet hair and grit lifted out.</li>
                 <li>Carpet and cloth seat shampoo is a $50 add-on.</li>
                 <li>Steam on the vents, cupholders, console, seat rails and door pockets.</li>
-                <li>Set-in stains worked on. If one will not come out, we tell you before we start.</li>
+                <li>Set-in stains in cloth seats or carpet need the shampoo add-on.</li>
                 <li>Leather cleaned and conditioned.</li>
                 <li>Dash, console, doors and vents wiped down.</li>
                 <li>Glass and mirrors.</li>
@@ -688,7 +688,7 @@ footer .flogo{width:200px;height:auto}
       <article class="xrow rv" id="interior">
         <div class="x-txt">
           <h3 class="x-name">Interior Only</h3>
-          <p class="x-for">Deep clean inside, nothing outside. About 90 minutes.</p>
+          <p class="x-for">Inside only, nothing outside. About 90 minutes.</p>
         </div>
         <b class="x-price" data-price="interior">$85</b>
         <button type="button" class="btn btn-o" data-open="interior" aria-label="Book Interior Only">Book</button>
@@ -960,7 +960,7 @@ footer .flogo{width:200px;height:auto}
           <p class="say" id="waterNote" role="status" hidden>No problem. We will text you before we drive over to sort it out.</p>
         </div>
         <div id="addWrap">
-          <button type="button" class="addrow" id="addToggle" aria-expanded="false" aria-controls="addPanel"><span id="addLabel">Add heavy pet hair</span><span class="pm" aria-hidden="true"></span></button>
+          <button type="button" class="addrow" id="addToggle" aria-expanded="false" aria-controls="addPanel"><span id="addLabel">Add pet hair or shampoo</span><span class="pm" aria-hidden="true"></span></button>
           <div id="addPanel" hidden>
             <button type="button" class="sw" role="switch" aria-checked="false" data-addon="pet"><span>Heavy pet hair <b data-addon-price="pet">$40</b></span><em></em></button>
             <button type="button" class="sw" role="switch" aria-checked="false" data-addon="shampoo" hidden><span>Seat or carpet shampoo <b data-addon-price="shampoo">$50</b></span><em></em></button>
@@ -1029,9 +1029,9 @@ footer .flogo{width:200px;height:auto}
   "itemListElement": [
    {"@type": "Offer", "name": "Express Detail", "description": "A quicker pass on both sides at your location, about 1 hour. Quick vacuum of the seats and floors, dash, console and doors wiped down, hand wash outside.", "priceCurrency": "USD", "price": "50",
     "priceSpecification": {"@type": "PriceSpecification", "minPrice": "50", "maxPrice": "70", "priceCurrency": "USD"}},
-   {"@type": "Offer", "name": "Full Detail", "description": "The deep clean, inside and out at your location, about 4 hours. Vacuumed from the seats to the trunk, steam on the vents, cupholders, console, seat rails and door pockets, set-in stains worked on, leather cleaned and conditioned, hand washed, wheels and tires degreased, bugs and tar taken off, tires dressed, glass and door jambs.", "priceCurrency": "USD", "price": "150",
+   {"@type": "Offer", "name": "Full Detail", "description": "The deep clean, inside and out at your location, about 4 hours. Vacuumed from the seats to the trunk, steam on the vents, cupholders, console, seat rails and door pockets, leather cleaned and conditioned, hand washed, wheels and tires degreased, bugs and tar taken off, tires dressed, glass and door jambs.", "priceCurrency": "USD", "price": "150",
     "priceSpecification": {"@type": "PriceSpecification", "minPrice": "150", "maxPrice": "170", "priceCurrency": "USD"}},
-   {"@type": "Offer", "name": "Interior Only", "description": "Deep clean inside at your location, nothing outside, about 90 minutes.", "priceCurrency": "USD", "price": "85",
+   {"@type": "Offer", "name": "Interior Only", "description": "Inside only at your location, nothing outside, about 90 minutes.", "priceCurrency": "USD", "price": "85",
     "priceSpecification": {"@type": "PriceSpecification", "minPrice": "85", "maxPrice": "105", "priceCurrency": "USD"}},
    {"@type": "Offer", "name": "Exterior Only", "description": "The whole outside of the Full Detail at your location, nothing inside, about 1 hour.", "priceCurrency": "USD", "price": "75",
     "priceSpecification": {"@type": "PriceSpecification", "minPrice": "75", "maxPrice": "95", "priceCurrency": "USD"}}
@@ -1389,7 +1389,7 @@ const UTM = (() => {
   function saleWins() { return saleOff() > 0 && saleOff() > giftOff(); }
   function baseTotal() { return Math.max(0, listed() - dealOff()); }
   /* Add-ons and the spigot discount are not on the dashboard's price. They go in the notes. */
-  function extras() { return (S.pet ? CFG.addons.pet.price : 0) + (S.shampoo && shOk() ? CFG.addons.shampoo.price : 0) - hookup(); }
+  function extras() { return (S.pet && shOk() ? CFG.addons.pet.price : 0) + (S.shampoo && shOk() ? CFG.addons.shampoo.price : 0) - hookup(); }
   function total() { return Math.max(0, baseTotal() + extras()); }
   function ready() { return cal.state === 'ready' && !!curSlot; }
 
@@ -1593,7 +1593,7 @@ const UTM = (() => {
     }
     if (saleWins()) { var x = saleOn(bookedServiceId()); rows.push([x.name.charAt(0).toUpperCase() + x.name.slice(1) + (x.until ? ', through ' + x.until : ''), money(saleOff()) + ' off']); }
     else if (giftOff()) rows.push(['Thank-you gift', money(Math.min(giftOff(), listed())) + ' off']);
-    if (S.pet) rows.push([CFG.addons.pet.name, money(CFG.addons.pet.price)]);
+    if (S.pet && shOk()) rows.push([CFG.addons.pet.name, money(CFG.addons.pet.price)]);
     if (S.shampoo && shOk()) rows.push([CFG.addons.shampoo.name, money(CFG.addons.shampoo.price)]);
     if (hookup()) rows.push(['Using your spigot and outlet', money(hookup()) + ' off']);
     return rows;
@@ -1657,9 +1657,9 @@ const UTM = (() => {
     $('#fWater').hidden = S.drop;
     press($$('[data-water]'), function (b) { return S.water === b.getAttribute('data-water'); });
     $('#waterNote').hidden = !(S.water === 'unsure' || S.water === 'no');
-    $('#addLabel').textContent = shOk() ? 'Add pet hair or shampoo' : 'Add heavy pet hair';
+    $('#addLabel').textContent = 'Add pet hair or shampoo'; $('#addWrap').hidden = !shOk();
     var swPet = $('[data-addon="pet"]'), swSh = $('[data-addon="shampoo"]');
-    swSh.hidden = !shOk();
+    swSh.hidden = !shOk(); swPet.hidden = !shOk();
     swPet.setAttribute('aria-checked', String(S.pet));
     swSh.setAttribute('aria-checked', String(S.shampoo && shOk()));
     $('#rows').innerHTML = rowsNow().map(function (r) { return '<li><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></li>'; }).join('');
@@ -1815,7 +1815,7 @@ const UTM = (() => {
     var lines = [];
     if (!S.drop) lines.push('Spigot and outlet: ' + (S.water === 'yes' ? 'Yes' + (CFG.hookupOff ? ' ($' + CFG.hookupOff + ' off)' : '') : S.water === 'unsure' ? 'Not sure' : 'No'));
     var add = [];
-    if (S.pet) add.push(CFG.addons.pet.note + ' +$' + CFG.addons.pet.price);
+    if (S.pet && shOk()) add.push(CFG.addons.pet.note + ' +$' + CFG.addons.pet.price);
     if (S.shampoo && shOk()) add.push(CFG.addons.shampoo.note + ' +$' + CFG.addons.shampoo.price);
     if (add.length) lines.push('Add-ons: ' + add.join(', '));
     lines.push('Site total shown: $' + total() + (saleWins() ? ' (with $' + saleOff() + ' ' + saleOn(bookedServiceId()).name + ')' : giftOff() ? ' (with $' + Math.min(giftOff(), list) + ' thank-you)' : ''));
@@ -1859,7 +1859,7 @@ const UTM = (() => {
     var btn = $('#bookGo'), sent = payload(slot), sent_minutes = serviceMinutes();
     /* what the confirmation needs, kept from the moment of the tap */
     var inc = [];
-    if (S.pet) inc.push(CFG.addons.pet.note + ' ' + money(CFG.addons.pet.price));
+    if (S.pet && shOk()) inc.push(CFG.addons.pet.note + ' ' + money(CFG.addons.pet.price));
     if (S.shampoo && shOk()) inc.push(CFG.addons.shampoo.note + ' ' + money(CFG.addons.shampoo.price));
     if (hookup()) inc.push(money(hookup()) + ' off for using your spigot and outlet');
     var snap = { serviceId: sent.service_id, base: baseTotal(), listed: listed(), extras: extras(), inc: inc, job: jobName(), drop: S.drop,
