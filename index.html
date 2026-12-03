@@ -654,7 +654,7 @@ footer .flogo{width:200px;height:auto}
               <ul>
                 <li>Vacuumed from the seats to the trunk.</li>
                 <li>Pet hair and grit lifted out.</li>
-                <li>Carpets, mats and cloth seats shampooed with a hot water extractor.</li>
+                <li>Carpet and cloth seat shampoo is a $50 add-on.</li>
                 <li>Steam on the vents, cupholders, console, seat rails and door pockets.</li>
                 <li>Set-in stains worked on. If one will not come out, we tell you before we start.</li>
                 <li>Leather cleaned and conditioned.</li>
@@ -1029,7 +1029,7 @@ footer .flogo{width:200px;height:auto}
   "itemListElement": [
    {"@type": "Offer", "name": "Express Detail", "description": "A quicker pass on both sides at your location, about 1 hour. Quick vacuum of the seats and floors, dash, console and doors wiped down, hand wash outside.", "priceCurrency": "USD", "price": "50",
     "priceSpecification": {"@type": "PriceSpecification", "minPrice": "50", "maxPrice": "70", "priceCurrency": "USD"}},
-   {"@type": "Offer", "name": "Full Detail", "description": "The deep clean, inside and out at your location, about 4 hours. Vacuumed from the seats to the trunk, carpets, mats and cloth seats shampooed with a hot water extractor, steam on the vents, cupholders, console, seat rails and door pockets, set-in stains worked on, leather cleaned and conditioned, hand washed, wheels and tires degreased, bugs and tar taken off, tires dressed, glass and door jambs.", "priceCurrency": "USD", "price": "150",
+   {"@type": "Offer", "name": "Full Detail", "description": "The deep clean, inside and out at your location, about 4 hours. Vacuumed from the seats to the trunk, steam on the vents, cupholders, console, seat rails and door pockets, set-in stains worked on, leather cleaned and conditioned, hand washed, wheels and tires degreased, bugs and tar taken off, tires dressed, glass and door jambs.", "priceCurrency": "USD", "price": "150",
     "priceSpecification": {"@type": "PriceSpecification", "minPrice": "150", "maxPrice": "170", "priceCurrency": "USD"}},
    {"@type": "Offer", "name": "Interior Only", "description": "Deep clean inside at your location, nothing outside, about 90 minutes.", "priceCurrency": "USD", "price": "85",
     "priceSpecification": {"@type": "PriceSpecification", "minPrice": "85", "maxPrice": "105", "priceCurrency": "USD"}},
@@ -1078,7 +1078,7 @@ const CFG = {
                 what:'quick clean, inside + outside', minutes:60, pairMinutes:120, pairOff:0, gift:false,
                 price:{ sedan:50, suv:60, truck:70 } },
     full:     { id:'full',     pairId:'full2',     name:'Full',     label:'Full Detail',     pairLabel:'Two Full Details',
-                what:'deep clean, extractor + steam, inside + outside', minutes:240, pairMinutes:480,
+                what:'deep clean, steam inside, hand wash outside', minutes:240, pairMinutes:480,
                 price:{ sedan:150, suv:160, truck:170 } },
     interior: { id:'interior', pairId:'interior2', name:'Interior Only', label:'Interior Only', pairLabel:'Two Interior Only',
                 what:'inside only', minutes:90, pairMinutes:180, pairOff:0, gift:false,
@@ -1096,7 +1096,7 @@ const CFG = {
      and are settled in person. */
   addons: {
     pet:     { name:'Heavy pet hair',         note:'heavy pet hair',         price:40 },
-    shampoo: { name:'Seat or carpet shampoo', note:'seat or carpet shampoo', price:50 }   /* Interior Only. The Full already includes it. */
+    shampoo: { name:'Seat or carpet shampoo', note:'seat or carpet shampoo', price:50 }   /* Full Detail or Interior Only. Neither includes shampoo. */
   },
   hookupOff: 5,          /* off for using the customer's spigot and outlet */
   secondCarOff: 25,      /* fallback; the dashboard's pairOff wins when it sends one */
@@ -1371,7 +1371,7 @@ const UTM = (() => {
   }
 
   function sizeWord(z) { return CFG.sizes[z].word; }
-  function shOk() { return S.main === 'interior'; }
+  function shOk() { return S.main === 'interior' || S.main === 'full'; }
   function hookup() { return !S.drop && S.water === 'yes' ? CFG.hookupOff : 0; }
   /* The listed price, before any thank-you gift: this is what the dashboard works out
      for the job from service_id and sizes. Two cars: each by its own size, less the
