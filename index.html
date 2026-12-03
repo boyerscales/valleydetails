@@ -332,10 +332,10 @@ footer .flogo{width:200px;height:auto}
 /* three services across: the name over the price */
 .svc3 .chip.svc{flex-direction:column;justify-content:center;gap:3px;height:60px;padding:0 4px;font-size:14.5px}
 .svc3 .chip.svc b{font-size:18px}
-/* five services: the three packages across the top, the two single-side jobs under them, so both rows fill the width */
+/* four services: Express and Full across the top, the two single-side jobs under them, so both rows fill the width */
 .svc3{grid-template-columns:repeat(6,1fr)}
 .svc3 .chip.svc{grid-column:span 3}
-/* from 370px up the three vehicle sizes are equal thirds, so their gaps line up with the packages above; narrower phones keep the wide last chip so "Truck or 3-row" fits */
+/* from 370px up the three vehicle sizes are equal thirds, so they sit evenly under the services above; narrower phones keep the wide last chip so "Truck or 3-row" fits */
 @media (min-width:370px){.c3s{grid-template-columns:1fr 1fr 1fr}.c3s .chip{font-size:14.5px}}
 .done{padding:6px 0 10px}
 .done-h{font-size:21px;font-weight:800;font-stretch:106%;line-height:1.2}
@@ -910,8 +910,8 @@ footer .flogo{width:200px;height:auto}
         <div class="chips svc3" role="group" aria-labelledby="lbSvc">
           <button type="button" class="chip svc" data-svc="express" aria-pressed="false"><span>Express</span><b data-price="express">$50</b></button>
           <button type="button" class="chip svc" data-svc="full" aria-pressed="true"><span>Full</span><b data-price="full">$150</b></button>
-          <button type="button" class="chip svc half" data-svc="interior" aria-pressed="false"><span>Interior only</span><b data-price="interior">$85</b></button>
-          <button type="button" class="chip svc half" data-svc="exterior" aria-pressed="false"><span>Exterior only</span><b data-price="exterior">$75</b></button>
+          <button type="button" class="chip svc" data-svc="interior" aria-pressed="false"><span>Interior only</span><b data-price="interior">$85</b></button>
+          <button type="button" class="chip svc" data-svc="exterior" aria-pressed="false"><span>Exterior only</span><b data-price="exterior">$75</b></button>
         </div>
         <p class="lb" id="lbSize"><span id="lbSizeText">Vehicle</span></p>
         <div class="chips c3s" role="group" aria-labelledby="lbSize">
@@ -2389,6 +2389,7 @@ const UTM = (() => {
   /* someone who came for the booking or straight to the deal's own tile already has it in front of them */
   function dealArm() {
     var at = ARRIVED.replace(/^#/, '');
+    if (at === 'showroom') at = 'full';             /* old ads land on the Full */
     if (dealTimer || at === 'book' || (at && (ALIAS[at] || at) === saleKey())) return;
     if (saleKey()) dealTimer = setTimeout(dealShow, 3500);
   }
